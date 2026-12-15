@@ -24,6 +24,17 @@ export default function Navbar({ scrollProgress }) {
     )
   }, [])
 
+  // Scroll-spy: highlight the section currently in the middle of the viewport
+  useEffect(() => {
+    const ids = NAV_ITEMS.map(i => i.href.slice(1))
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id) }),
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', onScroll)

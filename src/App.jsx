@@ -11,6 +11,7 @@ import Contact  from './components/Contact'
 import Footer   from './components/Footer'
 import CursorTrail from './components/CursorTrail'
 import Background  from './components/Background'
+import CritterTrail from './components/CritterTrail'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -41,32 +42,39 @@ class ErrorBoundary extends React.Component {
 }
 
 function LoadingScreen({ onComplete }) {
-  const screenRef  = useRef(null)
-  const textRef    = useRef(null)
-  const barRef     = useRef(null)
+  const screenRef     = useRef(null)
+  const onCompleteRef = useRef(onComplete)
   const [pct, setPct] = useState(0)
+  onCompleteRef.current = onComplete
 
   useEffect(() => {
     let count = 0
+    let fadeTimer
+    let tween
     const interval = setInterval(() => {
       count += Math.random() * 15 + 5
       if (count >= 100) {
         count = 100
         clearInterval(interval)
         // Animate out
-        setTimeout(() => {
-          gsap.to(screenRef.current, {
+        fadeTimer = setTimeout(() => {
+          if (!screenRef.current) return
+          tween = gsap.to(screenRef.current, {
             opacity: 0,
             duration: 0.6,
             ease: 'power2.inOut',
-            onComplete,
+            onComplete: () => onCompleteRef.current(),
           })
         }, 300)
       }
       setPct(Math.floor(count))
     }, 80)
-    return () => clearInterval(interval)
-  }, [onComplete])
+    return () => {
+      clearInterval(interval)
+      clearTimeout(fadeTimer)
+      tween?.kill()
+    }
+  }, [])
 
   return (
     <div
@@ -143,10 +151,15 @@ export default function App() {
         <div className="relative z-10">
           <Navbar scrollProgress={scrollProgress} />
           <Hero />
+          <CritterTrail critters={['bytepup', 'pixwing']} />
           <About />
+          <CritterTrail critters={['glitchling', 'bytepup']} />
           <Skills />
+          <CritterTrail critters={['voltmoth', 'pixwing', 'glitchling']} />
           <Projects />
+          <CritterTrail critters={['bytepup', 'voltmoth']} />
           <Timeline />
+          <CritterTrail critters={['pixwing', 'glitchling', 'bytepup', 'voltmoth']} label="// the whole party's here — say hi below" />
           <Contact />
           <Footer />
         </div>

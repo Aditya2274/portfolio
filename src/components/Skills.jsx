@@ -39,7 +39,7 @@ const SKILL_CATEGORIES = [
       { name: 'Tailwind CSS',      level: 85 },
       { name: 'HTML5 & CSS3',      level: 90 },
       { name: 'Vite & Monaco Ed.', level: 80 },
-      { name: 'State & UI Routing',level: 82 },
+      { name: 'React Native & Expo', level: 76 },
     ],
   },
   {
@@ -50,6 +50,7 @@ const SKILL_CATEGORIES = [
       { name: 'Docker & Compose',  level: 85 },
       { name: 'GitHub Actions CI', level: 82 },
       { name: 'Jenkins Pipelines', level: 75 },
+      { name: 'Terraform, Ansible & Puppet', level: 74 },
       { name: 'Linux Administration', level: 80 },
       { name: 'AWS & Cloud (IIT)', level: 70 },
     ],
@@ -60,7 +61,8 @@ const TOOLS = [
   'Docker', 'Docker Compose', 'Jenkins', 'GitHub Actions', 'Git CLI',
   'Postman', 'Linux / Bash', 'MongoDB Atlas', 'PostgreSQL', 'Redis',
   'Prisma ORM', 'Zod', 'Monaco Editor', 'LangChain', 'Groq API',
-  'Chart.js', 'Nginx', 'Render', 'Vercel', 'AWS', 'Terraform', 'Ansible'
+  'Chart.js', 'Recharts', 'Nginx', 'Render', 'Vercel', 'AWS EC2', 'Terraform', 'Ansible',
+  'Puppet', 'Nagios', 'scikit-learn', 'Pandas', 'Expo', 'TanStack Query', 'Vitest'
 ]
 
 function SkillBar({ name, level, accent, index }) {
@@ -95,7 +97,7 @@ function SkillBar({ name, level, accent, index }) {
           style={{
             width: level + '%',
             background: `linear-gradient(90deg, ${accent}, var(--neon-cyan))`,
-            boxShadow: `0 0 8px ${accent}80`,
+            boxShadow: `0 0 8px color-mix(in srgb, ${accent} 50%, transparent)`,
           }}
         />
       </div>
@@ -128,7 +130,7 @@ export default function Skills() {
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="py-28 px-6 relative z-10">
+    <section id="skills" ref={sectionRef} className="py-20 px-6 relative z-10">
       <div
         className="absolute inset-0 pointer-events-none opacity-30"
         style={{ background: 'linear-gradient(180deg, transparent, var(--bg-deep) 50%, transparent)' }}
@@ -160,8 +162,8 @@ export default function Skills() {
                 <span
                   className="font-mono text-xs px-2 py-0.5"
                   style={{
-                    background: cat.accent + '18',
-                    border: `1px solid ${cat.accent}40`,
+                    background: `color-mix(in srgb, ${cat.accent} 9%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${cat.accent} 25%, transparent)`,
                     color: cat.accent,
                   }}
                 >

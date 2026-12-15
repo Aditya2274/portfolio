@@ -5,7 +5,8 @@ import { Terminal, ChevronDown, Mail, ArrowRight } from 'lucide-react'
 const TYPING_STRINGS = [
   '> Full Stack Developer_',
   '> Backend & Systems Architect_',
-  '> DevOps & Containerization Enthusiast_',
+  '> DevOps & Infrastructure-as-Code_',
+  '> ML for Network Security_',
   '> React & Node.js Engineer_',
 ]
 
@@ -248,8 +249,8 @@ export default function Hero() {
             style={{ color: 'var(--text-secondary)' }}
           >
             B.Tech Computer Science student at Lovely Professional University.
-            Engineering full-stack web applications and robust containerized DevOps pipelines
-            using React, Node.js, Express, MongoDB, PostgreSQL, Docker, and Redis.
+            I build full-stack platforms, automate the infrastructure under them with Docker,
+            Terraform, Ansible and Puppet, and lately apply ML to wireless network security.
           </p>
 
           {/* CTA Buttons */}
@@ -275,9 +276,9 @@ export default function Hero() {
             style={{ borderTop: '1px solid var(--border-subtle)' }}
           >
             {[
-              { value: '3+', label: 'Core Projects' },
+              { value: '6', label: 'Shipped Projects' },
               { value: '8.11', label: 'B.Tech CGPA' },
-              { value: '100+', label: 'Users Evaluated' },
+              { value: '99.6%', label: 'TERF Accuracy' },
             ].map(({ value, label }) => (
               <div key={label}>
                 <div className="font-display text-2xl font-bold" style={{ color: 'var(--neon-cyan)', textShadow: '0 0 10px var(--neon-cyan)' }}>

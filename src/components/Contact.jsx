@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Send, GitFork, Link, Mail, Phone, Terminal, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react'
+import { Send, GitFork, Link, Mail, Phone, Terminal, CheckCircle, AlertCircle, Copy } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const CONTACT_EMAIL = 'adityaashoksingh7@gmail.com'
 
 const SOCIALS = [
   {
@@ -67,66 +69,81 @@ export default function Contact() {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
+  // Web3Forms (free plan). The access key is designed to be public, but keep it
+  // in an env var so it can be rotated without a code change.
+  const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
+  const SUBMIT_TIMEOUT_MS = 15000
+
+  const failWith = (msg) => {
+    // Keep what the visitor typed so they can retry or copy it.
+    setStatus('error')
+    setStatusMsg(msg)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (status === 'sending') return
+
+    // Honeypot: real people never see or fill this field.
+    if (e.currentTarget.elements.botcheck?.checked) return
+
+    if (!WEB3FORMS_KEY) {
+      failWith('Contact form is not configured yet. Please email me directly at ' + CONTACT_EMAIL + '.')
+      return
+    }
+
     setStatus('sending')
     setStatusMsg('Transmitting message...')
 
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS)
+
     try {
-      const response = await fetch('https://formsubmit.co/ajax/adityaashoksingh7@gmail.com', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `[Portfolio Inquiry] ${form.subject || 'New Message'} from ${form.name}`,
+          from_name: 'Portfolio Contact Form',
           name: form.name,
           email: form.email,
-          _subject: `[Portfolio Inquiry] ${form.subject || 'New Message'} from ${form.name}`,
+          replyto: form.email,
           message: form.message,
-          _template: 'table',
-          _captcha: 'false',
+          botcheck: false,
         }),
       })
-
       const data = await response.json().catch(() => ({}))
 
-      if (response.ok && data.success !== 'false') {
+      if (response.ok && data.success === true) {
         setStatus('sent')
-        setStatusMsg('Message transmitted successfully! I will get back to you shortly.')
-        setTimeout(() => {
-          setStatus('idle')
-          setStatusMsg('')
-          setForm({ name: '', email: '', subject: '', message: '' })
-        }, 5000)
+        setStatusMsg('Message sent! I will get back to you within 24 hours.')
+        setForm({ name: '', email: '', subject: '', message: '' })
+        setTimeout(() => { setStatus('idle'); setStatusMsg('') }, 6000)
       } else {
-        // If external service returned error, fallback to mailto
-        triggerMailtoFallback()
+        console.warn('Web3Forms rejected the submission:', data?.message || response.status)
+        failWith(`Message not sent. Please email me directly at ${CONTACT_EMAIL}.`)
       }
     } catch (err) {
-      console.warn('Form submission encountered network error, falling back to mail client:', err)
-      triggerMailtoFallback()
+      failWith(err.name === 'AbortError'
+        ? `The mail service timed out, so your message was not sent. Please try again or email ${CONTACT_EMAIL}.`
+        : `Network error, so your message was not sent. Please try again or email ${CONTACT_EMAIL}.`)
+    } finally {
+      clearTimeout(timer)
     }
   }
 
-  const triggerMailtoFallback = () => {
-    const mailtoUrl = `mailto:adityaashoksingh7@gmail.com?subject=${encodeURIComponent(
-      `[Portfolio Inquiry] ${form.subject || 'New Message'} - ${form.name}`
-    )}&body=${encodeURIComponent(
-      `Hi Aditya,\n\n${form.message}\n\nRegards,\n${form.name}\nEmail: ${form.email}`
-    )}`
-
-    window.location.href = mailtoUrl
-    setStatus('sent')
-    setStatusMsg('Opening default email client with your message pre-filled...')
-    setTimeout(() => {
-      setStatus('idle')
-      setStatusMsg('')
-      setForm({ name: '', email: '', subject: '', message: '' })
-    }, 6000)
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL)
+      setStatusMsg(`Copied ${CONTACT_EMAIL} to your clipboard.`)
+    } catch {
+      setStatusMsg(`Email me at ${CONTACT_EMAIL}`)
+    }
   }
 
-  const directMailtoUrl = `mailto:adityaashoksingh7@gmail.com?subject=${encodeURIComponent(
+  const directMailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     form.subject ? `[Portfolio Inquiry] ${form.subject}` : 'Portfolio Inquiry'
   )}&body=${encodeURIComponent(
     form.message
@@ -135,7 +152,7 @@ export default function Contact() {
   )}`
 
   return (
-    <section id="contact" ref={sectionRef} className="py-28 px-6 relative z-10">
+    <section id="contact" ref={sectionRef} className="py-20 px-6 relative z-10">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -185,7 +202,7 @@ export default function Contact() {
                 >
                   <div
                     className="w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all duration-200 group-hover:scale-110"
-                    style={{ border: `1px solid ${accent}30`, background: accent + '0d' }}
+                    style={{ border: `1px solid color-mix(in srgb, ${accent} 19%, transparent)`, background: `color-mix(in srgb, ${accent} 5%, transparent)` }}
                   >
                     <Icon size={15} style={{ color: accent }} />
                   </div>
@@ -225,6 +242,9 @@ export default function Contact() {
               <h3 className="font-mono text-xs uppercase tracking-widest" style={{ color: 'var(--text-dim)' }}>
                 // Send_Message
               </h3>
+
+              {/* Honeypot for bots (Web3Forms free spam filter) */}
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -290,6 +310,8 @@ export default function Contact() {
               {/* Status banner */}
               {statusMsg && (
                 <div
+                  role="status"
+                  aria-live="polite"
                   className="p-3 font-mono text-xs flex items-center gap-2"
                   style={{
                     border: `1px solid ${status === 'sent' ? 'rgba(57,255,20,0.5)' : status === 'error' ? 'rgba(255,0,110,0.5)' : 'rgba(0,245,255,0.4)'}`,
@@ -299,14 +321,24 @@ export default function Contact() {
                 >
                   {status === 'sent' && <CheckCircle size={14} />}
                   {status === 'error' && <AlertCircle size={14} />}
-                  <span>{statusMsg}</span>
+                  <span className="flex-1">{statusMsg}</span>
+                  {status === 'error' && (
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      className="flex items-center gap-1 px-2 py-1 flex-shrink-0"
+                      style={{ border: '1px solid currentColor' }}
+                    >
+                      <Copy size={12} /> Copy email
+                    </button>
+                  )}
                 </div>
               )}
 
               {/* Submit */}
               <button
                 type="submit"
-                disabled={status === 'sending' || status === 'sent'}
+                disabled={status === 'sending'}
                 className="w-full btn-cyber flex items-center justify-center gap-3 disabled:opacity-60"
                 style={{
                   clipPath: 'none',

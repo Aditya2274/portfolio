@@ -49,7 +49,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-28 px-6 relative z-10">
+    <section id="about" ref={sectionRef} className="py-20 px-6 relative z-10">
       <div className="max-w-6xl mx-auto">
 
         {/* Section Header */}
@@ -148,7 +148,7 @@ export default function About() {
               Hey — I'm <span style={{ color: 'var(--neon-cyan)' }}>Aditya Ashok Singh</span>, a Computer Science student at Lovely Professional University (CGPA: 8.11) with a deep interest in full-stack architecture and DevOps automation.
             </p>
             <p className="font-body text-base leading-relaxed mb-5" style={{ color: 'var(--text-secondary)' }}>
-              I build web platforms that <span style={{ color: 'var(--neon-magenta)' }}>scale cleanly and reliably</span> — whether it's full-stack surveillance apps, sandboxed code execution engines, or automated Git analysis pipelines with LLMs. My toolbelt includes Node.js, Express, React, MongoDB, PostgreSQL, Redis, Docker, and Jenkins.
+              I build web platforms that <span style={{ color: 'var(--neon-magenta)' }}>scale cleanly and reliably</span> — whether it's a sandboxed code execution engine, a Git analytics platform deployed with Terraform, Ansible and Puppet, or a trust-aware intrusion detector for wireless sensor networks. My toolbelt includes Node.js, Express, React, PostgreSQL, Redis, Docker, Jenkins and Python.
             </p>
             <p className="font-body text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               I thrive on architecting clean REST APIs, enforcing type safety with Zod & Prisma, containerizing microservices, and setting up CI/CD automation. The goal: <span style={{ color: 'var(--neon-green)' }}>build robust, secure, and production-ready software</span>.
@@ -167,7 +167,7 @@ export default function About() {
               {[
                 ['name',   'Aditya Ashok Singh'],
                 ['degree', 'B.Tech CSE (CGPA: 8.11) · LPU'],
-                ['stack',  'React · Node · Express · Mongo · Postgres · Docker'],
+                ['stack',  'React · Node · Postgres · Docker · Terraform · Python'],
                 ['certs',  'Cloud Computing (IIT KGP) · MongoDB'],
                 ['open',   'Backend / Full-Stack / DevOps Internships'],
               ].map(([key, val]) => (

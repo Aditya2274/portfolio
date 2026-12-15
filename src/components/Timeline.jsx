@@ -1,21 +1,41 @@
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Briefcase, GraduationCap, Award, BookOpen, Terminal, Cpu, ShieldCheck } from 'lucide-react'
+import { Briefcase, GraduationCap, Award, BookOpen, Terminal, Cpu, ShieldCheck, Radar, Smartphone } from 'lucide-react'
 import { RoboFighting } from './CyberDroids'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const TIMELINE = [
   {
+    year: 'Nov 2026 — Present',
+    type: 'CAPSTONE',
+    icon: Radar,
+    title: 'TERF Sentinel — WSN Intrusion Detection',
+    org: 'ML Security | Team Capstone',
+    desc: 'Trust-Enhanced Random Forest that adds 4 dynamic trust scores to WSN traffic features, reaching 99.62% accuracy and 99.48% macro F1. The AT-TERF temporal layer detects 95.4% of low-rate packet droppers, validated on the real WSN-DS benchmark and served through a live SOC console.',
+    accent: 'var(--neon-yellow)',
+    tags: ['Python', 'scikit-learn', 'Random Forest', 'WSN-DS', 'Trust Modeling'],
+  },
+  {
+    year: 'Nov 2026',
+    type: 'PROJECT',
+    icon: Smartphone,
+    title: 'BharatJobs — Hyperlocal Job Discovery App',
+    org: 'Mobile | React Native',
+    desc: 'Expo SDK 58 + strict TypeScript app for blue- and grey-collar workers, with React Navigation 7, TanStack Query 5 caching and retryable error states, and Context-driven saved jobs. Passes all 20 expo-doctor checks.',
+    accent: 'var(--neon-orange)',
+    tags: ['React Native', 'Expo', 'TypeScript', 'TanStack Query'],
+  },
+  {
     year: 'Dec 2025 — Present',
     type: 'PROJECT',
     icon: Terminal,
     title: 'AI-Powered Git Repository Analyzer',
     org: 'DevOps & AI Tooling | Containerized Automation',
-    desc: 'Developed a Dockerized Git repository analysis platform with parameterized Jenkins pipelines, LangChain + Groq LLM integration, automated visual reporting, and GitHub Actions CI/CD publishing versioned Docker images.',
+    desc: 'Dockerized Git analytics engine with LangChain + Groq architecture reports, now a full platform: Express + TypeScript API, React dashboard, Jenkins and GitHub Actions CI/CD, and AWS infrastructure provisioned with Terraform, Ansible and Puppet (Nagios monitoring).',
     accent: 'var(--neon-green)',
-    tags: ['Docker', 'Jenkins', 'LangChain', 'Groq API', 'GitHub Actions', 'CI/CD'],
+    tags: ['Docker', 'Jenkins', 'Terraform', 'Ansible', 'Puppet', 'LangChain'],
   },
   {
     year: 'Oct 2025 — Present',
@@ -152,7 +172,7 @@ export default function Timeline() {
   }, [])
 
   return (
-    <section id="timeline" ref={sectionRef} className="py-28 px-6 relative z-10">
+    <section id="timeline" ref={sectionRef} className="py-20 px-6 relative z-10">
       <div
         className="absolute inset-0 pointer-events-none opacity-20"
         style={{ background: 'linear-gradient(180deg, transparent, var(--bg-surface) 50%, transparent)' }}
@@ -204,16 +224,16 @@ export default function Timeline() {
                     <div
                       className="cyber-card p-6 group"
                       style={{
-                        borderColor: item.accent + '25',
+                        borderColor: `color-mix(in srgb, ${item.accent} 15%, transparent)`,
                         transition: 'all 0.3s ease',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = item.accent + '60'
-                        e.currentTarget.style.boxShadow = `0 0 30px ${item.accent}25`
+                        e.currentTarget.style.borderColor = `color-mix(in srgb, ${item.accent} 38%, transparent)`
+                        e.currentTarget.style.boxShadow = `0 0 30px color-mix(in srgb, ${item.accent} 15%, transparent)`
                         e.currentTarget.style.transform = 'translateY(-4px)'
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = item.accent + '25'
+                        e.currentTarget.style.borderColor = `color-mix(in srgb, ${item.accent} 15%, transparent)`
                         e.currentTarget.style.boxShadow = 'none'
                         e.currentTarget.style.transform = 'translateY(0)'
                       }}
@@ -223,9 +243,9 @@ export default function Timeline() {
                         <span
                           className="font-mono text-xs px-2.5 py-0.5"
                           style={{
-                            border: `1px solid ${item.accent}50`,
+                            border: `1px solid color-mix(in srgb, ${item.accent} 31%, transparent)`,
                             color: item.accent,
-                            background: item.accent + '15',
+                            background: `color-mix(in srgb, ${item.accent} 8%, transparent)`,
                             fontWeight: 600,
                           }}
                         >
@@ -247,8 +267,8 @@ export default function Timeline() {
                         <div
                           className="w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5"
                           style={{
-                            border: `1px solid ${item.accent}40`,
-                            background: item.accent + '10',
+                            border: `1px solid color-mix(in srgb, ${item.accent} 25%, transparent)`,
+                            background: `color-mix(in srgb, ${item.accent} 6%, transparent)`,
                           }}
                         >
                           <Icon size={16} style={{ color: item.accent }} />
@@ -276,9 +296,9 @@ export default function Timeline() {
                             key={tag}
                             className="font-mono text-xs px-2 py-0.5"
                             style={{
-                              border: `1px solid ${item.accent}25`,
+                              border: `1px solid color-mix(in srgb, ${item.accent} 15%, transparent)`,
                               color: item.accent,
-                              background: item.accent + '0a',
+                              background: `color-mix(in srgb, ${item.accent} 4%, transparent)`,
                             }}
                           >
                             {tag}

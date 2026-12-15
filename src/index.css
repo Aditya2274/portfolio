@@ -21,6 +21,7 @@
   --neon-green:    #39ff14;
   --neon-yellow:   #ffe600;
   --neon-violet:   #bf5fff;
+  --neon-orange:   #ff8a3d;
 
   /* Accent hierarchy */
   --accent-primary:   var(--neon-cyan);
@@ -31,7 +32,7 @@
   /* Text */
   --text-primary:   #e8f4fd;
   --text-secondary: #7bafd4;
-  --text-dim:       #3a6080;
+  --text-dim:       #5b84a8;   /* raised from #3a6080 for WCAG AA on --bg-void */
   --text-muted:     #1e3a52;
 
   /* Borders & glows */
@@ -642,3 +643,206 @@ body::after {
 }
 .animate-strike { animation: strikeSlash 0.5s ease-out; }
 
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+:focus-visible {
+  outline: 1px solid var(--neon-cyan);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =====================================================
+   PROJECTS — filters, pills, links
+   ===================================================== */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 12, 24, 0.6);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.filter-chip:hover { color: var(--text-primary); border-color: var(--border-medium); }
+.filter-chip.is-on {
+  color: var(--bg-void);
+  background: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.35);
+}
+.filter-count {
+  font-size: 0.65rem;
+  padding: 0 0.35rem;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  color: var(--pill);
+  border: 1px solid color-mix(in srgb, var(--pill) 35%, transparent);
+  background: color-mix(in srgb, var(--pill) 8%, transparent);
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--pill);
+  box-shadow: 0 0 6px var(--pill);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.7rem;
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-deep);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.card-link:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.card-link-primary {
+  color: var(--bg-void);
+  background: var(--link);
+  border-color: var(--link);
+  font-weight: 600;
+}
+.card-link-primary:hover { color: var(--bg-void); filter: brightness(1.15); border-color: var(--link); }
+
+.project-card-enter { animation: card-in .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =====================================================
+   CRITTER TRAIL — wandering pixel creatures between sections
+   ===================================================== */
+.critter-trail-wrap { position: relative; z-index: 10; }
+.critter-trail {
+  position: relative;
+  height: 112px;
+  user-select: none;
+}
+.critter-ground {
+  position: absolute;
+  left: 0; right: 0; bottom: 14px;
+  height: 1px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,245,255,.45) 0 6px, transparent 6px 12px);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.critter-tuft {
+  position: absolute;
+  bottom: 1px;
+  fill: rgba(57, 255, 20, 0.45);
+}
+.critter-label,
+.critter-hint {
+  position: absolute;
+  bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--text-dim);
+  line-height: 1;
+  transform: translateY(2px);
+}
+.critter-label { left: 0; }
+.critter-hint  { right: 0; opacity: 0; transition: opacity .3s; }
+.critter-trail:hover .critter-hint { opacity: 1; }
+
+.critter {
+  position: absolute;
+  left: 0;
+  bottom: 15px;
+  cursor: pointer;
+  will-change: transform;
+}
+.critter-sprite {
+  position: relative;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--glow) 70%, transparent));
+  transition: filter .2s;
+}
+.critter:hover .critter-sprite {
+  filter: drop-shadow(0 0 6px var(--glow)) brightness(1.1);
+}
+.critter-sprite svg { display: block; image-rendering: pixelated; }
+.critter[data-dir="-1"] .critter-sprite svg { transform: scaleX(-1); }
+.critter[data-frame="0"] .f1,
+.critter[data-frame="1"] .f0 { display: none; }
+
+.critter-shadow {
+  position: absolute;
+  left: 15%; right: 15%;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+}
+.critter-sparkle {
+  position: absolute;
+  top: -6px; right: -6px;
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 10px var(--glow);
+  animation: sparkle 1.2s ease-in-out infinite;
+}
+@keyframes sparkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+
+.critter-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px) scale(.85);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.2rem 0.45rem;
+  color: var(--bg-void);
+  background: var(--text-primary);
+  box-shadow: 2px 2px 0 var(--glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+.critter-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  margin-left: -3px;
+  border: 3px solid transparent;
+  border-top-color: var(--text-primary);
+}
+.critter-bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+@media (max-width: 640px) {
+  .critter-trail { height: 96px; }
+  .critter-hint { display: none; }
+}
